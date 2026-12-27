@@ -852,9 +852,7 @@ def get_learned_gestures(db_path: Path, user_id: int) -> list[str]:
         return [row["gesture_name"] for row in cursor.fetchall()]
 
 
-# ============================================================================
-# Алгоритм SM-2 (SuperMemo-2), интервальные повторения (SRS) и разминка (Daily Warmup)
-# ============================================================================
+# SM-2 (SuperMemo-2), интервальные повторения (SRS) и ежедневная разминка
 
 
 class SM2Result(tuple):

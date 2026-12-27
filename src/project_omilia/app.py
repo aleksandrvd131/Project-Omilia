@@ -42,11 +42,9 @@ def create_app() -> FastAPI:
     """Фабрика создания приложения FastAPI."""
     app = FastAPI(title="Голос рук", version="0.2.0", lifespan=lifespan)
 
-    # Раздача статических файлов фронтенда
     if FRONTEND_DIR.exists():
         app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 
-    # Регистрация модульных API-роутеров
     app.include_router(auth_router)
     app.include_router(gestures_router)
     app.include_router(models_router)
@@ -54,7 +52,6 @@ def create_app() -> FastAPI:
     app.include_router(tts_router)
     app.include_router(ws_router)
 
-    # Корневой маршрут пользовательского интерфейса
     @app.get("/", tags=["pages"])
     async def root():
         """Основной интерфейс платформы."""
@@ -87,7 +84,6 @@ def create_app() -> FastAPI:
             )
         return JSONResponse(status_code=status.HTTP_404_NOT_FOUND, content={"error": "sw.js not found"})
 
-    # Маршруты панели разработчика
     @app.get("/dev", tags=["pages"])
     @app.get("/debug", tags=["pages"])
     async def dev_page():

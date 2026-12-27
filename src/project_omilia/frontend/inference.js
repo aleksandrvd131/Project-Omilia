@@ -1,5 +1,5 @@
 /**
- * Голос рук — Клиентский ML-инференс в браузере (0ms Network Ping)
+ * Голос рук — клиентский ML-инференс в браузере
  * Включает:
  * 1. OmiliaFeatureExtractor — точное извлечение 141 (1 рука) / 282 (2 руки) признаков позы и кистей
  * 2. OmiliaStaticClassifier — классификация статических жестов на ONNX Runtime Web / Центроидах
@@ -299,7 +299,7 @@
             this.models[handsCount].onnxSession = onnxSession;
             console.log(`[Голос рук ML] ONNX Runtime Web успешно подключен для ${handsCount} рук(и)`);
           } catch (onnxErr) {
-            console.log(`[Голос рук ML] ONNX Web недоступен (${onnxErr.message}), используется высокоскоростной CPU-движок`);
+            console.log(`[Голос рук ML] ONNX Web недоступен (${onnxErr.message}), используется JS-движок на центроидах`);
           }
         }
       } catch (err) {
