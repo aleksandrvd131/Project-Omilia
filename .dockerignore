@@ -8,9 +8,11 @@ __pycache__/
 *.pyo
 *.pyd
 *.db
+!src/project_omilia/omilia.db
 *.joblib
 *.onnx
 .pytest_cache/
 .ruff_cache/
 tests/
 *.md
+!README.md
