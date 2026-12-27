@@ -12,7 +12,7 @@ dsad.md
 *.db
 *.joblib
 *.onnx
-src/project_omilia/omilia.db
+!src/project_omilia/omilia.db
 IMPROVEMENT_PLAN.md
 PLAN.md
 docs
