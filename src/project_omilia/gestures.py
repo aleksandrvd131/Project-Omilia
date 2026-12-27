@@ -149,7 +149,9 @@ class StaticGesture:
     def __init__(self, db_path: Path, hands_count: int, model_path: Path | None = None) -> None:
         self.db_path = Path(db_path)
         self.hands_count = hands_count
-        self.model_path = Path(model_path) if model_path is not None else get_static_model_path(self.db_path, hands_count)
+        self.model_path = (
+            Path(model_path) if model_path is not None else get_static_model_path(self.db_path, hands_count)
+        )
         self.dataset: dict[str, list[np.ndarray]] = {}
         self.labels: list[str] = []
         self.vectors: np.ndarray | None = None

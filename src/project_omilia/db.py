@@ -253,7 +253,6 @@ def init_db(db_path: Path) -> None:
         )
 
 
-
 def _insert_static_samples(conn: sqlite3.Connection, samples: list[tuple]) -> None:
     prepared = []
     for item in samples:
@@ -344,8 +343,12 @@ def _upsert_gesture(conn: sqlite3.Connection, data: dict[str, Any]) -> None:
     values.update({key: value for key, value in data.items() if value is not None})
     values["name"] = name
     defaults = {
-        "title": name.capitalize(), "category": "Общие жесты", "description": "",
-        "tip": "", "hands_count": 1, "is_dynamic": 0,
+        "title": name.capitalize(),
+        "category": "Общие жесты",
+        "description": "",
+        "tip": "",
+        "hands_count": 1,
+        "is_dynamic": 0,
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     for key, default in defaults.items():
@@ -659,9 +662,7 @@ def get_dynamic_samples_fingerprint(db_path: Path) -> str:
     digest = hashlib.sha256()
     digest.update(f"count={len(rows)};".encode("utf-8"))
     for row in rows:
-        digest.update(
-            f"{row['id']}:{row['gesture_name']}:{row['hands_count']}:{row['payload_len']};".encode("utf-8")
-        )
+        digest.update(f"{row['id']}:{row['gesture_name']}:{row['hands_count']}:{row['payload_len']};".encode("utf-8"))
     return digest.hexdigest()
 
 

@@ -39,10 +39,7 @@ async def api_get_gestures(
     combined_stats = static_server.get_combined_stats()
     combined_info = static_server.get_combined_info()
     dynamic_hands = dynamic_server.get_ready_gestures()
-    dynamic_counts = {
-        (item["name"], item["hands"]): item["count"]
-        for item in db.list_dynamic_samples(DB_PATH)
-    }
+    dynamic_counts = {(item["name"], item["hands"]): item["count"] for item in db.list_dynamic_samples(DB_PATH)}
     db_gestures = {g["name"]: g for g in db.get_all_gestures(DB_PATH)}
 
     all_names = sorted(db_gestures.keys() | combined_stats.keys() | dynamic_hands.keys())

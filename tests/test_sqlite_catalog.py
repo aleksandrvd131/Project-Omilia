@@ -65,14 +65,17 @@ def test_blitz_uses_sqlite_card(tmp_path, monkeypatch):
 
 def test_application_lifespan_empty_and_existing_database(tmp_path, monkeypatch):
     from project_omilia import app as app_module
-    path = tmp_path / 'gestures.db'
-    monkeypatch.setattr(app_module, 'DB_PATH', path)
+
+    path = tmp_path / "gestures.db"
+    monkeypatch.setattr(app_module, "DB_PATH", path)
+
     async def start():
         app = app_module.create_app()
         async with app_module.lifespan(app):
             assert app.state.static_server.get_combined_stats() == {}
             assert app.state.dynamic_server.get_ready_gestures() == {}
+
     asyncio.run(start())
-    db.upsert_gesture(path, {'name': 'привет', 'description': 'Не перезаписывать'})
+    db.upsert_gesture(path, {"name": "привет", "description": "Не перезаписывать"})
     asyncio.run(start())
-    assert db.get_gesture(path, 'привет')['description'] == 'Не перезаписывать'
+    assert db.get_gesture(path, "привет")["description"] == "Не перезаписывать"

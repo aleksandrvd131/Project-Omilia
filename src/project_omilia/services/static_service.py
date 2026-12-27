@@ -82,7 +82,9 @@ class StaticGestureServer:
                 engine.add_samples(label, augmented_samples, metadata=metadata)
                 self._refresh_stats()
                 result = {
-                    "status": "saved", "label": label, "count": len(augmented_samples),
+                    "status": "saved",
+                    "label": label,
+                    "count": len(augmented_samples),
                     "gesture": db.get_gesture(self.db_path, label),
                 }
             message = f"Запись: {label}"
