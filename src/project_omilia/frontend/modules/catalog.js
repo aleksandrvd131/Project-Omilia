@@ -469,9 +469,7 @@
     // Рассчитываем уровни и статистику
     const levelStats = calculateLevelStats(state.gestures);
 
-    // Отрисовываем компоненты дорожной карты и чипов уровней
-    renderRoadmapView(state, dom, levelStats, onOpenTutorial);
-    renderLevelFilterChips(state, dom, onOpenTutorial, levelStats);
+    // shortcut: скрыты roadmap (4 уровня) и фильтр уровней, пока в каталоге только дактиль; вернуть, когда добавятся остальные уровни
     updateCategoryFilterChips(state, dom, onOpenTutorial);
 
     dom.gesturesGrid.innerHTML = '';
@@ -491,7 +489,7 @@
         <div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">
           <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔍</div>
           <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem;">Ничего не найдено</h3>
-          <p style="font-size: 0.9rem;">Попробуйте изменить поисковый запрос, сбросить категорию или фильтр уровня.</p>
+          <p style="font-size: 0.9rem;">Попробуйте изменить поисковый запрос или сбросить категорию.</p>
           <button class="btn-hero-secondary" id="btn-reset-filters" style="margin-top: 1rem; padding: 0.45rem 1.15rem;">
             Сбросить фильтры
           </button>
@@ -546,7 +544,6 @@
               ${gesture.is_learned ? '✓ Выучен' : 'Не изучен'}
             </span>
             <div class="gesture-meta">
-              <span class="gesture-level-tag">Ур. ${gesture.level}</span>
               <span class="gesture-hands">
                 ${handsBadge}
               </span>
