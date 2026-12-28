@@ -28,11 +28,15 @@ COPY --from=builder /usr/local/bin /usr/local/bin
 COPY --chown=appuser:appuser src/ ./src/
 COPY --chown=appuser:appuser pyproject.toml README.md ./
 
+RUN mkdir -p /app/data && \
+    chown -R appuser:appuser /app /usr/local/lib/python3.12/site-packages/project_omilia
+
 USER appuser
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    PORT=8000
+    PORT=8000 \
+    OMILIA_DB_PATH=/app/data/omilia.db
 
 EXPOSE 8000
 
