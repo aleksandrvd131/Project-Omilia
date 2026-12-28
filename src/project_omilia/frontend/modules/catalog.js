@@ -479,7 +479,7 @@
     if (!state.gestures || state.gestures.length === 0) {
       dom.gesturesGrid.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">
-          В датасете пока нет записанных жестов.
+          В датасете пока нет записанных жестов. Используйте <a href="/dev" style="color: var(--primary);">панель разработчика</a> для записи.
         </div>
       `;
       return;

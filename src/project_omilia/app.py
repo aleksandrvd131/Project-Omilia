@@ -19,6 +19,7 @@ from project_omilia.api import (
 )
 from project_omilia.core.config import (
     DB_PATH,
+    DEBUG_PATH,
     FRONTEND_DIR,
     INDEX_PATH,
 )
@@ -82,6 +83,14 @@ def create_app() -> FastAPI:
                 headers={"Cache-Control": "no-cache, no-store, must-revalidate"},
             )
         return JSONResponse(status_code=status.HTTP_404_NOT_FOUND, content={"error": "sw.js not found"})
+
+    @app.get("/dev", tags=["pages"])
+    @app.get("/debug", tags=["pages"])
+    async def dev_page():
+        """Панель разработчика (запись жестов, калибровка и дебаг)."""
+        if DEBUG_PATH.exists():
+            return FileResponse(DEBUG_PATH)
+        return JSONResponse(status_code=status.HTTP_404_NOT_FOUND, content={"error": "debug.html not found"})
 
     return app
 
