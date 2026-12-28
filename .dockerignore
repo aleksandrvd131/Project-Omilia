@@ -14,5 +14,6 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 tests/
+src/project_omilia/debug.html
 *.md
 !README.md
