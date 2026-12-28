@@ -576,9 +576,7 @@
    * Настройка обработчиков событий для поиска, категорий и фильтров уровней.
    */
   function setupCatalogFilters(state, dom, onOpenTutorial) {
-    ensureCurriculumDOM(dom);
-    const levelStats = calculateLevelStats(state.gestures);
-    renderLevelFilterChips(state, dom, onOpenTutorial, levelStats);
+    // shortcut: скрыты roadmap (4 уровня) и фильтр уровней, пока в каталоге только дактиль
     updateCategoryFilterChips(state, dom, onOpenTutorial);
 
     dom.catalogSearch?.addEventListener('input', (e) => {
